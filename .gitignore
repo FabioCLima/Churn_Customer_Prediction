@@ -1,0 +1,76 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+venv/
+env/
+ENV/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints/
+
+# ML Models
+*.pkl
+*.joblib
+*.h5
+*.hdf5
+*.pb
+models/*.pkl
+models/*.joblib
+
+# Logs
+logs/*.log
+*.log
+
+# Data (uncomment if you don't want to track data files)
+# data/*.csv
+# data/*.parquet
+# data/*.json
+
+# EDA and Results Images
+images/eda/*.png
+images/eda/*.jpg
+images/results/*.png
+images/results/*.jpg
+
+# standalone scripts and notebooks
+/src/studies/*
+
+# Coverage reports
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+
+# pytest
+.pytest_cache/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# ruff
+.ruff_cache/
+
+# uv
+uv.lock
+
+# OS
+Thumbs.db

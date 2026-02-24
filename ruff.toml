@@ -1,0 +1,32 @@
+# Set line length (PEP8 allows up to 99, we use 100)
+line-length = 100
+
+[lint]
+# Enable PEP8 style checking
+select = ["E", "F", "W", "I", "N", "B", "C4"]
+
+# Ignore specific rules
+ignore = []
+
+# Exclude certain files/folders
+exclude = [
+    ".git",
+    "__pycache__",
+    "*.egg-info",
+    ".venv",
+    "venv",
+    "htmlcov",
+]
+
+[lint.per-file-ignores]
+# Allow module level imports after sys.path modification in pipeline_orchestrator
+"src/pipeline_orchestrator.py" = ["E402"]
+
+# Allow old churn_library.py to have its own style
+"src/churn_library.py" = ["I001", "W291", "N803"]
+
+[format]
+# Use black-compatible formatting
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
