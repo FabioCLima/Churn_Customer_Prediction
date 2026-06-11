@@ -18,7 +18,6 @@ from loguru import logger
 
 from src import constants
 
-
 # ============================================================================
 # ensure_directories_exist
 # ============================================================================
@@ -61,9 +60,7 @@ def test_ensure_directories_exist_creates_all_dirs(patched_dirs):
             assert path.is_dir(), f"Expected directory, got file: {name}"
         logger.info("Testing ensure_directories_exist — all dirs present: SUCCESS")
     except AssertionError as err:
-        logger.error(
-            f"Testing ensure_directories_exist — all dirs present: FALHOU — {err}"
-        )
+        logger.error(f"Testing ensure_directories_exist — all dirs present: FALHOU — {err}")
         raise err
 
 
@@ -88,7 +85,5 @@ def test_ensure_directories_exist_creates_nested_dirs(patched_dirs):
         assert patched_dirs["IMAGES_RESULTS_DIR"].exists()
         logger.info("Testing ensure_directories_exist_creates_nested_dirs: SUCCESS")
     except AssertionError as err:
-        logger.error(
-            f"Testing ensure_directories_exist_creates_nested_dirs: FALHOU — {err}"
-        )
+        logger.error(f"Testing ensure_directories_exist_creates_nested_dirs: FALHOU — {err}")
         raise err

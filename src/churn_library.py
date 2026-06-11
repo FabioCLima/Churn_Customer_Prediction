@@ -88,17 +88,14 @@ def _log_initial_data_collection_report(df: pd.DataFrame) -> None:
     logger.info("CRISP-DM 2.1.1 — INITIAL DATA COLLECTION REPORT")
     logger.info(separator)
     logger.info(f"Dataset     : {constants.DATA_PATH.name}")
-    logger.info(
-        "Source      : Udacity ML DevOps Engineer course (public study dataset)"
-    )
+    logger.info("Source      : Udacity ML DevOps Engineer course (public study dataset)")
     logger.info(f"Location    : {constants.DATA_PATH}")
     logger.info("Format      : CSV — flat file, static snapshot")
     logger.info("Method      : pandas.read_csv() via src.loader.import_data()")
     logger.info("Dropped col : CLIENTNUM — unique identifier, no predictive value")
     logger.info(f"Loaded      : {df.shape[0]} rows x {df.shape[1]} columns")
     logger.success(
-        "Data loaded successfully into analysis environment. "
-        "No acquisition issues found."
+        "Data loaded successfully into analysis environment. No acquisition issues found."
     )
     logger.info(separator)
 
@@ -371,9 +368,7 @@ def classification_report_image(
         plt.axis("off")
 
         fname = model_name.lower().replace(" ", "_")
-        output_path = (
-            constants.IMAGES_RESULTS_DIR / f"classification_report_{fname}.png"
-        )
+        output_path = constants.IMAGES_RESULTS_DIR / f"classification_report_{fname}.png"
         plt.savefig(output_path, dpi=150, bbox_inches="tight")
         plt.close()
         logger.success(f"Classification report saved: {output_path}")
@@ -468,10 +463,12 @@ def _train_logistic_regression(
     output:
             lr_pipeline: fitted Pipeline([scaler, lrc])
     """
-    lr_pipeline = Pipeline([
-        ("scaler", StandardScaler()),
-        ("lrc", LogisticRegression(solver="lbfgs", max_iter=3000)),
-    ])
+    lr_pipeline = Pipeline(
+        [
+            ("scaler", StandardScaler()),
+            ("lrc", LogisticRegression(solver="lbfgs", max_iter=3000)),
+        ]
+    )
     lr_pipeline.fit(X_train, y_train)
     logger.success("Logistic Regression training complete.")
     return lr_pipeline
@@ -640,9 +637,7 @@ def predict_churn(
 
     # --- Validate model file ---
     if not model_path.exists():
-        raise FileNotFoundError(
-            f"predict_churn: model file not found: {model_path}"
-        )
+        raise FileNotFoundError(f"predict_churn: model file not found: {model_path}")
 
     # --- Load model ---
     logger.info(f"Loading model      : {model_path.name}")
@@ -686,8 +681,7 @@ def predict_churn(
     logger.info(f"Customers scored   : {len(results):,}")
     logger.info(f"Predicted churners : {n_churned:,} ({churn_rate:.1f}%)")
     logger.success(
-        f"predict_churn complete — model: {model_path.name}, "
-        f"output shape: {results.shape}"
+        f"predict_churn complete — model: {model_path.name}, output shape: {results.shape}"
     )
 
     return results

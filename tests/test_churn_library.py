@@ -533,9 +533,7 @@ def test_predict_churn_output_shape_and_columns(tmp_path):
 
     mock_model = MagicMock(spec=["predict", "predict_proba"])
     mock_model.predict.return_value = np.array([0, 1, 0])
-    mock_model.predict_proba.return_value = np.array(
-        [[0.8, 0.2], [0.3, 0.7], [0.9, 0.1]]
-    )
+    mock_model.predict_proba.return_value = np.array([[0.8, 0.2], [0.3, 0.7], [0.9, 0.1]])
 
     try:
         with patch("src.churn_library.joblib.load", return_value=mock_model):
@@ -641,9 +639,7 @@ def test_classification_report_image_returns_none(tmp_path):
 
     try:
         with patch("src.churn_library.constants.IMAGES_RESULTS_DIR", tmp_path):
-            result = churn_library.classification_report_image(
-                y, y, preds, preds, preds, preds
-            )
+            result = churn_library.classification_report_image(y, y, preds, preds, preds, preds)
 
         assert result is None
         logger.info("Testing classification_report_image_returns_none: SUCCESS")

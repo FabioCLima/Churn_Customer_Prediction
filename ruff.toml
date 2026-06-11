@@ -1,6 +1,9 @@
 # Set line length (PEP8 allows up to 99, we use 100)
 line-length = 100
 
+# The original prototype notebook is kept as-is for the before/after story
+extend-exclude = ["notebooks"]
+
 [lint]
 # Enable PEP8 style checking
 select = ["E", "F", "W", "I", "N", "B", "C4"]
@@ -23,7 +26,10 @@ exclude = [
 "src/pipeline_orchestrator.py" = ["E402"]
 
 # Allow old churn_library.py to have its own style
-"src/churn_library.py" = ["I001", "W291", "N803"]
+"src/churn_library.py" = ["I001", "W291", "N803", "N806"]
+
+# sklearn convention: X is uppercase in feature matrices
+"tests/*" = ["N806"]
 
 [format]
 # Use black-compatible formatting

@@ -164,9 +164,7 @@ def test_prepare_eda_inputs_existing_are_all_non_attrited(raw_df):
         assert result["existing"][constants.CHURN_COLUMN].eq(0).all()
         logger.info("Testing prepare_eda_inputs_existing_are_all_non_attrited: SUCCESS")
     except AssertionError as err:
-        logger.error(
-            f"Testing prepare_eda_inputs_existing_are_all_non_attrited: FALHOU — {err}"
-        )
+        logger.error(f"Testing prepare_eda_inputs_existing_are_all_non_attrited: FALHOU — {err}")
         raise err
 
 
@@ -197,9 +195,7 @@ def test_prepare_eda_inputs_features_excludes_target_columns(raw_df):
         assert constants.CHURN_COLUMN not in result["features"].columns
         logger.info("Testing prepare_eda_inputs_features_excludes_target_columns: SUCCESS")
     except AssertionError as err:
-        logger.error(
-            f"Testing prepare_eda_inputs_features_excludes_target_columns: FALHOU — {err}"
-        )
+        logger.error(f"Testing prepare_eda_inputs_features_excludes_target_columns: FALHOU — {err}")
         raise err
 
 

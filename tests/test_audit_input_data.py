@@ -64,11 +64,7 @@ def balanced_target_df():
     2 attrited out of 10 total — sits exactly on the is_imbalanced boundary.
     """
     return pd.DataFrame(
-        {
-            constants.TARGET_COLUMN: (
-                [constants.ATTRITED_LABEL] * 2 + ["Existing Customer"] * 8
-            )
-        }
+        {constants.TARGET_COLUMN: ([constants.ATTRITED_LABEL] * 2 + ["Existing Customer"] * 8)}
     )
 
 
@@ -76,11 +72,7 @@ def balanced_target_df():
 def imbalanced_target_df():
     """10% attrited — triggers is_imbalanced but NOT critical_imbalance."""
     return pd.DataFrame(
-        {
-            constants.TARGET_COLUMN: (
-                [constants.ATTRITED_LABEL] * 1 + ["Existing Customer"] * 9
-            )
-        }
+        {constants.TARGET_COLUMN: ([constants.ATTRITED_LABEL] * 1 + ["Existing Customer"] * 9)}
     )
 
 
@@ -88,11 +80,7 @@ def imbalanced_target_df():
 def critical_target_df():
     """5% attrited — triggers both is_imbalanced AND critical_imbalance."""
     return pd.DataFrame(
-        {
-            constants.TARGET_COLUMN: (
-                [constants.ATTRITED_LABEL] * 1 + ["Existing Customer"] * 19
-            )
-        }
+        {constants.TARGET_COLUMN: ([constants.ATTRITED_LABEL] * 1 + ["Existing Customer"] * 19)}
     )
 
 
@@ -400,7 +388,5 @@ def test_plot_target_distribution_with_critical_imbalance(critical_target_df, tm
         assert isinstance(result, Path)
         logger.info("Testing plot_target_distribution_with_critical_imbalance: SUCCESS")
     except Exception as err:
-        logger.error(
-            f"Testing plot_target_distribution_with_critical_imbalance: FALHOU — {err}"
-        )
+        logger.error(f"Testing plot_target_distribution_with_critical_imbalance: FALHOU — {err}")
         raise err

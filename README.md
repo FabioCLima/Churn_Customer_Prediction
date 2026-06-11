@@ -1,6 +1,8 @@
 # Predict Customer Churn
 
-ML DevOps Engineer Nanodegree — Udacity
+From notebook prototype to production-ready ML package — clean code, tests, logging, and CI applied to credit card churn prediction.
+
+[![CI](https://github.com/FabioCLima/Churn_Customer_Prediction/actions/workflows/ci.yml/badge.svg)](https://github.com/FabioCLima/Churn_Customer_Prediction/actions/workflows/ci.yml)
 
 ![Python](https://img.shields.io/badge/python-3.12-blue.svg)
 ![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)
@@ -75,7 +77,7 @@ Churn_Customer_Prediction/
 │
 ├── notebooks/
 │   ├── churn_CRISP_DM_fabio_lima.ipynb  # CRISP-DM exploratory notebook
-│   └── churn_notebook.ipynb             # Original course reference notebook
+│   └── churn_notebook.ipynb             # Original prototype notebook (the "before")
 │
 ├── src/
 │   ├── constants.py               # All paths, column lists, and labels
@@ -350,4 +352,6 @@ Detailed documentation is available in `docs/`:
 
 ## Author
 
-**Fabio Carvalho Lima** — ML DevOps Engineer Nanodegree, Udacity (2026)
+**Fabio Carvalho Lima** — [github.com/FabioCLima](https://github.com/FabioCLima)
+
+*Problem statement from the Udacity ML DevOps Engineer program; the refactoring, test suite, and engineering decisions are my own.*
